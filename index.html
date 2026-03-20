@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostoph DN Registrer | Provedor de Domínios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <nav class="bg-white shadow-sm border-b sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex justify-between items-center">
+            <h1 class="text-xl font-black text-blue-600">HOSTOPH <span class="text-gray-400 font-light text-sm">v2.0.3</span></h1>
+            <div class="flex gap-2">
+                <button onclick="showTab('home')" class="p-2 hover:bg-gray-100 rounded-lg"><i data-lucide="search"></i></button>
+                <button onclick="showTab('cliente')" class="p-2 hover:bg-gray-100 rounded-lg"><i data-lucide="user"></i></button>
+                <button onclick="showTab('admin')" class="p-2 bg-blue-50 text-blue-600 rounded-lg"><i data-lucide="shield-check"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto p-4 mt-4">
+
+        <section id="home" class="tab-content active space-y-6">
+            <div class="bg-blue-600 rounded-3xl p-8 text-white text-center shadow-xl">
+                <h2 class="text-3xl font-bold mb-2">Seu império começa aqui.</h2>
+                <p class="mb-6 opacity-90 text-sm">Registre seu domínio e ganhe 7 dias de plataforma grátis.</p>
+                <div class="flex flex-col md:flex-row gap-2 max-w-lg mx-auto">
+                    <input id="dom-input" type="text" placeholder="exemplo.com.br" class="flex-1 p-4 rounded-2xl text-gray-900 outline-none">
+                    <button onclick="buscar()" class="bg-black text-white px-8 py-4 rounded-2xl font-bold hover:scale-105 transition">Verificar</button>
+                </div>
+                <p id="res-busca" class="mt-4 font-bold text-yellow-300"></p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 text-center">
+                    <h3 class="font-bold text-gray-500 uppercase text-xs">Plano Básico</h3>
+                    <p class="text-3xl font-black my-2">R$ 29,90</p>
+                    <p class="text-xs text-gray-400 mb-4">Mensal + Domínio</p>
+                    <button class="w-full bg-gray-100 py-3 rounded-xl font-bold">Começar Teste</button>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-lg border-2 border-blue-600 text-center scale-105">
+                    <h3 class="font-bold text-blue-600 uppercase text-xs">Vitalício (Recomendado)</h3>
+                    <p class="text-3xl font-black my-2">R$ 199,90</p>
+                    <p class="text-xs text-gray-400 mb-4">Pagamento Único + Manutenção</p>
+                    <button class="w-full bg-blue-600 text-white py-3 rounded-xl font-bold shadow-lg shadow-blue-200">Escolher Este</button>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 text-center">
+                    <h3 class="font-bold text-gray-500 uppercase text-xs">Anual</h3>
+                    <p class="text-3xl font-black my-2">R$ 149,90</p>
+                    <p class="text-xs text-gray-400 mb-4">Economize 20% ao ano</p>
+                    <button class="w-full bg-gray-100 py-3 rounded-xl font-bold">Assinar Anual</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="cliente" class="tab-content space-y-4">
+            <div class="bg-white p-6 rounded-3xl shadow-sm">
+                <h2 class="text-xl font-bold mb-4 flex items-center gap-2 text-blue-600"><i data-lucide="layout-dashboard"></i> Área do Cliente</h2>
+                <div id="painel-ativo">
+                    <div class="bg-blue-50 border border-blue-100 p-4 rounded-2xl flex justify-between items-center mb-4">
+                        <div>
+                            <p class="text-xs text-blue-500 font-bold">DOMÍNIO ATIVO</p>
+                            <p class="text-lg font-mono font-bold">meu-projeto-musical.com</p>
+                        </div>
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-[10px] font-black">ATIVO</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 border rounded-2xl">
+                            <p class="text-gray-400 text-[10px] uppercase">Expira em</p>
+                            <p class="font-bold">7 Dias (Trial)</p>
+                        </div>
+                        <button onclick="simularExpiracao()" class="border border-red-200 text-red-500 rounded-2xl p-2 text-xs">Simular Bloqueio</button>
+                    </div>
+                </div>
+
+                <div id="checkout-pix" class="hidden mt-4 bg-red-50 p-6 rounded-3xl border-2 border-red-100 text-center space-y-4">
+                    <div class="flex justify-center text-red-500"><i data-lucide="alert-triangle" size="48"></i></div>
+                    <h3 class="text-xl font-bold text-red-700">Acesso Expirado!</h3>
+                    <p class="text-sm text-gray-600">Para continuar usando, realize o pagamento da ativação vitalícia abaixo:</p>
+                    <div class="bg-white p-4 rounded-2xl border flex flex-col items-center gap-4">
+                        <div class="bg-gray-100 p-4 rounded-xl"><i data-lucide="qr-code" size="100"></i></div>
+                        <div class="w-full flex gap-2">
+                            <input readonly value="00020126580014BR.GOV.BCB.PIX0136suachavepixaqui" class="bg-gray-50 p-2 text-[10px] flex-1 rounded border">
+                            <button onclick="alert('Código Copiado!')" class="bg-blue-600 text-white p-2 rounded-lg"><i data-lucide="copy" size="16"></i></button>
+                        </div>
+                        <p class="font-black text-xl">R$ 29,90</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="admin" class="tab-content space-y-4">
+            <div class="bg-white p-6 rounded-3xl shadow-sm border-t-4 border-red-500">
+                <h2 class="text-xl font-bold mb-6 text-gray-800 flex items-center gap-2"><i data-lucide="shield-check" class="text-red-500"></i> Gestão Hostoph</h2>
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div class="bg-gray-50 p-4 rounded-2xl">
+                        <p class="text-xs text-gray-400 uppercase">Clientes</p>
+                        <p class="text-3xl font-black">124</p>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-2xl">
+                        <p class="text-xs text-green-500 uppercase">Faturamento</p>
+                        <p class="text-3xl font-black text-green-700">R$ 3.8k</p>
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <p class="font-bold text-sm text-gray-500 mb-2">Últimos Cadastros (Trial)</p>
+                    <div class="p-3 bg-white border rounded-xl flex justify-between items-center">
+                        <span class="text-sm">claudio_produtor@gmail.com</span>
+                        <span class="text-[10px] bg-orange-100 text-orange-600 px-2 py-1 rounded font-bold uppercase">6 dias rest.</span>
+                    </div>
+                    <div class="p-3 bg-white border rounded-xl flex justify-between items-center">
+                        <span class="text-sm">estudio_grave@contato.com</span>
+                        <span class="text-[10px] bg-red-100 text-red-600 px-2 py-1 rounded font-bold uppercase">EXPIRADO</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Inicializa os ícones
+        lucide.createIcons();
+
+        // Troca de Abas
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Busca de Domínio (Simulada)
+        function buscar() {
+            const dom = document.getElementById('dom-input').value;
+            const res = document.getElementById('res-busca');
+            if(!dom) return res.innerText = "Digite algo primeiro...";
+            res.innerText = "Consultando disponibilidade...";
+            setTimeout(() => {
+                res.innerHTML = `O domínio <span class="text-white">${dom}</span> está DISPONÍVEL! ✅`;
+            }, 800);
+        }
+
+        // Simulação de Bloqueio por falta de pagamento
+        function simularExpiracao() {
+            document.getElementById('painel-ativo').classList.add('hidden');
+            document.getElementById('checkout-pix').classList.remove('hidden');
+        }
+    </script>
+</body>
+                                                                   </html>
+                  
